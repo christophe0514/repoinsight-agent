@@ -1,0 +1,19 @@
+# Maven
+target/
+*.jar
+*.war
+
+# Node
+node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/settings.local.json

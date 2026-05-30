@@ -1,0 +1,13 @@
+spring:
+  autoconfigure:
+    exclude:
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAutoConfiguration
+
+  ai:
+    dashscope:
+      api-key: test-key
+
+github:
+  api:
+    base-url: http://localhost:8089
+    token: ""

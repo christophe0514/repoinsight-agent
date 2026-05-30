@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: github-repo-agent
+
+  # Exclude DashScope autoconfigurations that require optional dependencies not on classpath
+  autoconfigure:
+    exclude:
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAudioSpeechAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAudioTranscriptionAutoConfiguration
+
+  # Spring AI Alibaba DashScope configuration
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:sk-cac126483ef34ab4bbb7a7a56389e4ec}
+      chat:
+        options:
+          model: qwen-plus
+          temperature: 0.3
+
+# GitHub API configuration
+github:
+  api:
+    base-url: https://api.github.com
+    token: ${GITHUB_TOKEN:}  # Optional: personal access token for higher rate limit
+
+# Agent configuration
+agent:
+  timeout-seconds: 60
+  readme-max-chars: 8000
